@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduManage | Home</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">E</span> EduManage</a>
+    <button class="menu-toggle" aria-label="Toggle navigation" onclick="toggleMenu()">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a class="active" href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="register.php">Registration</a>
+      <a href="login.php">Login</a>
+      <a class="nav-admin" href="dashboard.php">Admin</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">SMART • SIMPLE • ORGANIZED</span>
+        <h1>Manage student information <span>with ease.</span></h1>
+        <p>EduManage is a simple student management demo that helps organize student registration and information in one place.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="register.php">Register a Student</a>
+          <a class="btn btn-outline" href="about.html">Learn More</a>
+        </div>
+        <div class="hero-note"><span class="status-dot"></span> Simple and easy-to-use student management</div>
+      </div>
+      <div class="hero-card">
+        <div class="card-top"><span class="mini-icon">✦</span><span class="pill">Overview</span></div>
+        <p class="muted small">STUDENT RECORDS</p>
+        <div class="big-number" id="homeStudentCount">0</div>
+        <p class="muted">Registered students on this browser</p>
+        <div class="progress-line"><span></span></div>
+        <div class="card-bottom"><span>Registration system</span><strong>Active</strong></div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="section-heading">
+        <span class="eyebrow">WHAT YOU CAN DO</span>
+        <h2>Everything in one simple place</h2>
+        <p>Explore the main features of this sample project.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card"><div class="feature-icon purple">＋</div><h3>Student Registration</h3><p>Add student details through a form with input validation.</p></article>
+        <article class="feature-card"><div class="feature-icon blue">▤</div><h3>Student Records</h3><p>View and manage registered student information.</p></article>
+        <article class="feature-card"><div class="feature-icon green">✓</div><h3>Form Validation</h3><p>Check required fields, email format and password rules.</p></article>
+      </div>
+    </section>
+    <section class="cta container">
+      <div><span class="eyebrow">GET STARTED</span><h2>Ready to add a student?</h2><p>Open the registration page and try the form.</p></div>
+      <a class="btn btn-light" href="register.php">Go to Registration →</a>
+    </section>
+  </main>
+  <footer class="footer"><span>© 2026 EduManage Student Management System</span><span>Web Technology Sample Project</span></footer>
+</body>
+</html>

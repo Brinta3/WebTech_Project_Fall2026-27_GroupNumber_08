@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduManage | About</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">E</span> EduManage</a>
+    <button class="menu-toggle" aria-label="Toggle navigation" onclick="toggleMenu()">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a><a class="active" href="about.html">About</a>
+      <a href="register.php">Registration</a><a href="login.php">Login</a><a class="nav-admin" href="dashboard.php">Admin</a>
+    </nav>
+  </header>
+  <main class="container page-main">
+    <section class="page-banner"><span class="eyebrow">ABOUT THE PROJECT</span><h1>Simple tools for better organization.</h1><p>EduManage is a front-end student management system developed as a Web Technology sample project.</p></section>
+    <section class="about-layout">
+      <div class="about-copy">
+        <span class="eyebrow">OUR PURPOSE</span><h2>Why EduManage?</h2>
+        <p>The purpose of this project is to demonstrate how HTML, CSS and JavaScript can work together to build a multi-page website. Users can register student information, while an admin demo page can display and manage saved records.</p>
+        <p>The project uses browser LocalStorage to keep demo records on the same device and browser. No external database or server is connected.</p>
+        <a class="btn btn-primary" href="register.php">Try Registration</a>
+      </div>
+      <div class="about-panel">
+        <div class="about-symbol">E</div><h3>EduManage</h3><p class="muted">Student Management System</p>
+        <div class="tech-list"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>LocalStorage</span></div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-heading"><span class="eyebrow">PROJECT OBJECTIVES</span><h2>What this project demonstrates</h2></div>
+      <div class="feature-grid">
+        <article class="feature-card"><div class="feature-icon purple">01</div><h3>Structure</h3><p>Create five connected pages using semantic HTML.</p></article>
+        <article class="feature-card"><div class="feature-icon blue">02</div><h3>Design</h3><p>Use CSS for responsive layouts, colors and components.</p></article>
+        <article class="feature-card"><div class="feature-icon green">03</div><h3>Interaction</h3><p>Use JavaScript for validation and record management.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><span>© 2026 EduManage Student Management System</span><span>Web Technology Sample Project</span></footer>
+</body>
+</html>
