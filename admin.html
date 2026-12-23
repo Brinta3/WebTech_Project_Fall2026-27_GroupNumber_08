@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduManage | Admin Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body class="admin-body">
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">E</span> EduManage <span class="admin-label">ADMIN</span></a>
+    <button class="menu-toggle" aria-label="Toggle navigation" onclick="toggleMenu()">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a><a href="about.html">About</a>
+      <a href="register.php">Registration</a><a href="login.php">Login</a>
+      <a class="active nav-admin" href="dashboard.php">Admin</a>
+    </nav>
+  </header>
+
+  <main class="container page-main">
+    <section class="dashboard-heading">
+      <div>
+        <span class="eyebrow">ADMINISTRATION</span>
+        <h1>Dashboard</h1>
+        <p class="muted">Manage student records stored in this browser.</p>
+      </div>
+      <button class="btn btn-outline" id="adminLogout" type="button">Logout</button>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card"><span class="stat-icon purple">♙</span><div><p>Total Students</p><strong id="totalStudents">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon blue">▣</span><div><p>Departments</p><strong id="totalDepartments">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon green">＋</span><div><p>New This Week</p><strong id="latestStudents">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon orange">▤</span><div><p>Showing Now</p><strong id="showingStudents">0</strong></div></article>
+    </section>
+
+    <section class="table-card">
+      <div class="table-heading">
+        <div><h2>Student Records</h2><p class="muted">View, search, add, edit or remove student information.</p></div>
+        <button class="btn btn-primary" id="addStudentBtn" type="button">＋ Add Student</button>
+      </div>
+
+      <div class="table-tools admin-tools">
+        <input type="search" id="studentSearch" placeholder="Search name, student ID, email or phone..." aria-label="Search students">
+        <select id="departmentFilter" aria-label="Filter by department">
+          <option value="">All Departments</option>
+        </select>
+        <span id="recordCount" class="muted small">0 records</span>
+        <button class="text-button" id="clearFiltersBtn" type="button">Clear filters</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Student</th><th>Student ID</th><th>Department</th><th>Semester</th><th>Phone</th><th>Action</th></tr></thead>
+          <tbody id="studentTableBody">
+            <tr><td colspan="6" class="empty-cell">No student records yet. Register a student first.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="admin-message" id="adminMessage" role="status" aria-live="polite"></div>
+      <p class="storage-note">Student records are saved in this browser using LocalStorage.</p>
+    </section>
+
+    <p class="security-note">Demo notice: this is a front-end coursework project. It does not use a real database or secure server-side authentication. Do not enter real or sensitive student information.</p>
+  </main>
+
+  <!-- Add / Edit Student Modal -->
+  <div class="modal-backdrop" id="studentModal" hidden>
+    <section class="student-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-heading">
+        <div><span class="eyebrow">STUDENT INFORMATION</span><h2 id="modalTitle">Add New Student</h2></div>
+        <button class="modal-close" id="closeModalBtn" type="button" aria-label="Close">×</button>
+      </div>
+      <form id="adminStudentForm" novalidate>
+        <input type="hidden" id="editStudentIndex" value="">
+        <div class="form-grid">
+          <div class="form-group"><label for="adminName">Full Name *</label><input id="adminName" type="text" placeholder="Enter full name"><small class="error" id="adminNameError"></small></div>
+          <div class="form-group"><label for="adminStudentId">Student ID *</label><input id="adminStudentId" type="text" placeholder="e.g. 24-12345-1"><small class="error" id="adminIdError"></small></div>
+          <div class="form-group"><label for="adminEmail">Email Address *</label><input id="adminEmail" type="email" placeholder="name@example.com"><small class="error" id="adminEmailError"></small></div>
+          <div class="form-group"><label for="adminPhone">Phone Number *</label><input id="adminPhone" type="tel" placeholder="01XXXXXXXXX"><small class="error" id="adminPhoneError"></small></div>
+          <div class="form-group"><label for="adminDepartment">Department *</label><select id="adminDepartment"><option value="">Select department</option><option>CSE</option><option>EEE</option><option>BBA</option><option>English</option><option>Architecture</option><option>Other</option></select><small class="error" id="adminDepartmentError"></small></div>
+          <div class="form-group"><label for="adminSemester">Current Semester *</label><select id="adminSemester"><option value="">Select semester</option><option>1st Semester</option><option>2nd Semester</option><option>3rd Semester</option><option>4th Semester</option><option>5th Semester</option><option>6th Semester</option><option>7th Semester</option><option>8th Semester</option><option>9th Semester</option><option>10th Semester</option><option>11th Semester</option><option>12th Semester</option></select><small class="error" id="adminSemesterError"></small></div>
+        </div>
+        <p class="modal-message" id="adminFormMessage" role="alert"></p>
+        <div class="modal-actions">
+          <button class="btn btn-outline" id="cancelModalBtn" type="button">Cancel</button>
+          <button class="btn btn-primary" id="saveStudentBtn" type="submit">Save Student</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <footer class="footer"><span>© 2026 EduManage Student Management System</span><span>Web Technology Sample Project</span></footer>
+</body>
+</html>

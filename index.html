@@ -1,65 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Management System - Admin Dashboard</title>
-    <link rel="stylesheet" href="Design/Style.css">
-    <script src="JS/Common.js"></script>
-    <script src="JS/Index.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduManage | Home</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
 </head>
-<body class="admin">
-    <img src="Images/logo.png" id="logo" alt="Project Logo">
-    <div class="header">
-        <h1>Student Management System</h1>
-        <p>Admin Dashboard - Manage students, attendance and results</p>
-    </div>
-    <div class="topnav">
-        <a href="index.html" class="active">Dashboard</a>
-        <a href="Page/AddStudent.html">Add Student</a>
-        <a href="Page/ManageStudent.html">Manage Students</a>
-        <a href="Page/Attendance.html">Attendance</a>
-        <a href="Page/Results.html">Results</a>
-    </div>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">E</span> EduManage</a>
+    <button class="menu-toggle" aria-label="Toggle navigation" onclick="toggleMenu()">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a class="active" href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="register.php">Registration</a>
+      <a href="login.php">Login</a>
+      <a class="nav-admin" href="dashboard.php">Admin</a>
+    </nav>
+  </header>
 
-    <div class="welcome-box">
-        <h2>Welcome, Admin!</h2>
-        <p>Choose a section below to manage the Student Management System.</p>
-    </div>
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">SMART • SIMPLE • ORGANIZED</span>
+        <h1>Manage student information <span>with ease.</span></h1>
+        <p>EduManage is a simple student management demo that helps organize student registration and information in one place.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="register.php">Register a Student</a>
+          <a class="btn btn-outline" href="about.html">Learn More</a>
+        </div>
+        <div class="hero-note"><span class="status-dot"></span> Simple and easy-to-use student management</div>
+      </div>
+      <div class="hero-card">
+        <div class="card-top"><span class="mini-icon">✦</span><span class="pill">Overview</span></div>
+        <p class="muted small">STUDENT RECORDS</p>
+        <div class="big-number" id="homeStudentCount">0</div>
+        <p class="muted">Registered students on this browser</p>
+        <div class="progress-line"><span></span></div>
+        <div class="card-bottom"><span>Registration system</span><strong>Active</strong></div>
+      </div>
+    </section>
 
-    <div class="stats-grid">
-        <div class="stat-card"><span>Total Students</span><strong id="totalStudents">0</strong></div>
-        <div class="stat-card"><span>Departments</span><strong id="totalDepartments">0</strong></div>
-        <div class="stat-card"><span>Attendance Records</span><strong id="totalAttendance">0</strong></div>
-        <div class="stat-card"><span>Result Records</span><strong id="totalResults">0</strong></div>
-    </div>
-
-    <div class="user-grid">
-        <div class="user-card admin">
-            <h2>Add Student</h2>
-            <p>Enter a new student's personal and academic information.</p>
-            <button type="button" class="user-btn" onclick="goToPage('add')">Add Student</button>
-        </div>
-        <div class="user-card manage">
-            <h2>Manage Students</h2>
-            <p>View, search, update and delete student records.</p>
-            <button type="button" class="user-btn" onclick="goToPage('manage')">Manage Students</button>
-        </div>
-        <div class="user-card attendance">
-            <h2>Attendance</h2>
-            <p>Mark daily attendance and view attendance summaries.</p>
-            <button type="button" class="user-btn" onclick="goToPage('attendance')">Manage Attendance</button>
-        </div>
-        <div class="user-card results">
-            <h2>Results</h2>
-            <p>Add course marks and view student academic results.</p>
-            <button type="button" class="user-btn" onclick="goToPage('results')">Manage Results</button>
-        </div>
-    </div>
-
-    <div class="notice">
-        <strong>Project note:</strong> This is a front-end academic sample. Information is stored in this browser's LocalStorage.
-    </div>
-    <div class="footer"><h5>Student Management System - Admin Panel</h5></div>
+    <section class="section container">
+      <div class="section-heading">
+        <span class="eyebrow">WHAT YOU CAN DO</span>
+        <h2>Everything in one simple place</h2>
+        <p>Explore the main features of this sample project.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card"><div class="feature-icon purple">＋</div><h3>Student Registration</h3><p>Add student details through a form with input validation.</p></article>
+        <article class="feature-card"><div class="feature-icon blue">▤</div><h3>Student Records</h3><p>View and manage registered student information.</p></article>
+        <article class="feature-card"><div class="feature-icon green">✓</div><h3>Form Validation</h3><p>Check required fields, email format and password rules.</p></article>
+      </div>
+    </section>
+    <section class="cta container">
+      <div><span class="eyebrow">GET STARTED</span><h2>Ready to add a student?</h2><p>Open the registration page and try the form.</p></div>
+      <a class="btn btn-light" href="register.php">Go to Registration →</a>
+    </section>
+  </main>
+  <footer class="footer"><span>© 2026 EduManage Student Management System</span><span>Web Technology Sample Project</span></footer>
 </body>
 </html>
